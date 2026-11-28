@@ -325,3 +325,9 @@ main>section:not(.hero-v):not(.lr-hero):not(.ct-hero){position:relative;z-index:
 .cta-process small,.cta-process small *,.foot-slim small,.foot-slim small *{color:#fff!important}
 .hero-pause{min-width:44px;min-height:44px}
 .cta-process .kl-light{color:#fff!important}
+/* v6.2 — Instagram */
+.foot-ig{display:inline-block;margin-top:14px;color:inherit;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:4px;text-decoration-thickness:2px;font-family:Archivo,Arial,sans-serif;font-weight:300;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;padding:10px 0}
+.foot-ig:hover{text-decoration-color:currentColor}
+.ct-facts .ct-ig{color:inherit;text-decoration:none}
+.ct-facts .ct-ig strong{border-bottom:1px solid rgba(255,255,255,.55);display:inline-block}
+.ct-facts .ct-ig:hover strong{border-color:#fff}
