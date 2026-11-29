@@ -2,6 +2,12 @@
 (function(){
   'use strict';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Mantém subida/fade e sequência originais, independente dos refreshes do pin. */
+  var heroCopy=document.querySelector('.hero-v .hero-copy');
+  if(heroCopy&&!reduce&&window.gsap){
+    window.gsap.set(heroCopy.children,{y:22,opacity:0});
+    window.gsap.to(heroCopy.children,{y:0,opacity:1,duration:1.1,stagger:.12,ease:'power3.out',clearProps:'transform'});
+  }
 
   /* Dock do tour 3D */
   var dock=document.querySelector('.dock');
