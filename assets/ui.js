@@ -86,7 +86,17 @@
   if(v&&b){
     var set=function(paused){b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Reproduzir vídeo de fundo':'Pausar vídeo de fundo')};
     v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
-    var held=false;var go=function(){if(!held&&v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){})}};
+    var held=reduce, away=false, entered=false;
+    /* Tween único: mover o hero para o pin-spacer não reinicia a entrada. */
+    function enter(){
+      if(entered)return;entered=true;
+      if(!reduce&&window.gsap)window.gsap.fromTo(v,{scale:1.12,filter:'brightness(.6)'},{scale:1.04,filter:'brightness(1)',duration:2.4,ease:'power3.out',clearProps:'filter'});
+    }
+    var go=function(){if(!held&&!away&&!document.hidden&&v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){set(true)})}};
+    b.hidden=false;set(true);
+    if(reduce){v.autoplay=false;v.pause();}
+    v.addEventListener('playing',function(){set(false);enter()});
+    v.addEventListener('pause',function(){set(true)});
     go();v.addEventListener('canplay',go,{once:true});
     ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
     document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
@@ -94,10 +104,9 @@
     v.addEventListener('playing',function(){b.hidden=false});
     v.addEventListener('ended',function(){set(true)});
     /* Ao voltar ao topo, o vídeo do hero recomeça (a menos que a pessoa tenha pausado) */
-    var away=false;
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){var e=en[0];
       if(!e.isIntersecting){away=true;if(!v.paused)v.pause();return}
-      if(away&&e.intersectionRatio>.5&&!held){away=false;try{v.currentTime=0}catch(err){}set(false);go()}
+      if(away&&e.intersectionRatio>.5){away=false;if(!held){try{v.currentTime=0}catch(err){}set(false);go()}}
     },{threshold:[0,.5]}).observe(v);
   }
   document.addEventListener('click',function(e){

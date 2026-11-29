@@ -30,6 +30,10 @@
       };
       if (v) {
         v.muted = true;
+        if (document.body.classList.contains('page-contato')) {
+          v.defaultPlaybackRate = 2;
+          v.playbackRate = 2;
+        }
         v.addEventListener('ended', close);
         v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime > v.duration - 0.35) close(); });
         var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(close, 900); });
